@@ -23,11 +23,14 @@
       "name": "fstack-extras",
       "source": "./",
       "strict": false,
-      "description": "Personal skills outside the core loop, such as council",
+      "description": "Personal skills outside the core loop, such as council and cleanup",
       "author": { "name": "OnlyF0uR" },
       "repository": "https://github.com/OnlyF0uR/fstack",
-      "keywords": ["review", "council", "scoring"],
-      "skills": ["./skills/council"]
+      "keywords": ["review", "council", "scoring", "cleanup", "refactoring"],
+      "skills": [
+        "./skills/council",
+        "./skills/cleanup"
+      ]
     }
   ]
 }
