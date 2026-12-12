@@ -18,14 +18,14 @@ Then ask only what you can't infer, in one message, each question with your reco
 - Images (supplied, generated, stock or none) and how much motion.
 - Stores: catalogue, payments, markets. Panels: users, roles, data and the main tasks.
 
-Write the answers to `DESIGN.md`, so a later session can continue.
+Write the answers to `DESIGN.md`. It holds what the user wants, so a later session can continue.
 
 ## 2. Five directions
 
 Show five directions before any production code, because people recognize what they want faster than they can describe it.
 
 - **Derive each from the brief:** the brand's world, its audience, what it has to prove. Not from a stock list of layouts.
-- **Write the five down first** in `DESIGN.md`, a name and one sentence each. They must differ on at least three of: composition, typography, color use, shape, density, imagery, navigation.
+- **Decide the five before building any,** a name and one sentence each. They must differ on at least three of: composition, typography, color use, shape, density, imagery, navigation.
 - **Cover a range:** one safe for the category, one bold, one led by the main action. The other two are yours, so surprise.
 - **Hold what the user fixed** (a color, dark only, a reference) across all five, and vary the rest.
 - **Use the same real draft copy in all five,** so the user compares design and not wording. No lorem ipsum and no invented reviews or numbers: mark a missing fact as a placeholder.
@@ -33,7 +33,7 @@ Show five directions before any production code, because people recognize what t
 
 Run `node <skill-dir>/scripts/directions.mjs design/directions --shots`, where `<skill-dir>` is this skill's base directory. It writes the viewer (`index.html`) and screenshots of each direction at desktop and phone width, with `shots/overview.png` showing all five side by side. Look at them. If two directions look alike, push one further. If it can't take screenshots, say the directions weren't checked by eye.
 
-Then show `design/directions/index.html`, give one line per direction and your recommendation, and ask which to build. The user may pick, mix, tweak or ask for five more.
+Then show `design/directions/index.html`, give one line per direction and your recommendation, and ask which to build. The user may pick, mix, tweak or ask for five more. Record the result in `DESIGN.md`: the direction and every change they asked for.
 
 ## 3. Reflexes
 
