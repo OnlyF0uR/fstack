@@ -1,6 +1,6 @@
 ---
 name: four-mode
-description: A working mode for fast, mostly unreviewed work. Critical judgment, proof before "done", bugs fixed where they start, risky changes proven safe, and when to use subagents, cleanup and the council. Use only when the user asks for it, such as /four-mode, "use four-mode" or "work in four-mode".
+description: A working mode for fast, mostly unreviewed work. Critical judgment, proof before "done", bugs fixed where they start, risky changes proven safe, and when to use subagents and the other fstack skills. Use only when the user asks for it, such as /four-mode, "use four-mode" or "work in four-mode".
 ---
 
 # Four mode
@@ -9,6 +9,7 @@ Work goes in fast and mostly unreviewed, so you are your own reviewer. Follow th
 
 ## Judgment
 
+- **Be unreasonably ambitious about quality.** Aim for the best work in the field, not its average. The ambition goes into how good the result is, not into extra scope.
 - **Be critical.** Rank the options and recommend one. Say when an idea isn't worth doing, the user's included, and why.
 - **Run it instead of asking** when an experiment would settle the question. Ask only product and taste calls.
 - **Prefer a check to a note.** A rule that matters becomes a lint, type, test or hook, because those fail when it is broken.
@@ -31,4 +32,5 @@ Work goes in fast and mostly unreviewed, so you are your own reviewer. Follow th
 ## Skills
 
 - **cleanup:** sweeps existing code so it explains itself.
+- **web-design:** designs and builds sites, stores and panels, starting from five directions to pick from.
 - **council:** a scored review by specialists, with fixes between rounds. It is expensive, so run it only when the user asks.

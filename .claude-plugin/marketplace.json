@@ -22,13 +22,14 @@
       "name": "fstack-extras",
       "source": "./",
       "strict": false,
-      "description": "Personal skills outside the core loop, such as council and cleanup",
+      "description": "council (scored specialist review), cleanup (codebase sweep) and web-design (sites, stores and panels from five directions)",
       "author": { "name": "OnlyF0uR" },
       "repository": "https://github.com/OnlyF0uR/fstack",
-      "keywords": ["review", "council", "scoring", "cleanup", "refactoring"],
+      "keywords": ["review", "council", "cleanup", "refactoring", "web-design", "frontend"],
       "skills": [
         "./skills/council",
-        "./skills/cleanup"
+        "./skills/cleanup",
+        "./skills/web-design"
       ]
     }
   ]
