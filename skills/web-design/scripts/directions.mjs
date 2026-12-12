@@ -15,11 +15,18 @@ if (files.length === 0) {
   process.exit(1);
 }
 
+// A framed page takes the viewer's address, so a link to "#id" would load the viewer inside itself.
+const scrollToAnchors = `<script>addEventListener("click", (event) => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  document.getElementById(link.getAttribute("href").slice(1))?.scrollIntoView();
+});</script>`;
 const first = (html, pattern) => (html.match(pattern)?.[1] ?? "").trim();
 const directions = files.map((file) => {
   const html = readFileSync(join(dir, file), "utf8");
   return {
-    html,
+    html: html + scrollToAnchors,
     name: first(html, /<title>([^<]*)<\/title>/i) || file,
     idea: first(html, /<meta\s+name="description"\s+content="([^"]*)"/i),
   };
@@ -87,17 +94,25 @@ if (args.includes("--shots")) {
   const shots = join(dir, "shots");
   mkdirSync(shots, { recursive: true });
   const browser = await chromium.launch();
+  const name = (file, label) => join(shots, `${file.replace(/\.html$/, "")}-${label}.png`);
   for (const [label, width, height] of [["desktop", 1440, 900], ["phone", 390, 844]]) {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     for (const file of files) {
       await page.goto(pathToFileURL(join(dir, file)).href, { waitUntil: "load" });
       await page.waitForTimeout(300);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      const shot = join(shots, `${file.replace(/\.html$/, "")}-${label}.png`);
-      await page.screenshot({ path: shot, fullPage: true });
-      console.log(shot + (overflow > 0 ? `  WARNING: ${overflow}px wider than the ${width}px screen` : ""));
+      await page.screenshot({ path: name(file, label) });
+      await page.screenshot({ path: name(file, `${label}-full`), fullPage: true });
+      console.log(name(file, label) + (overflow > 0 ? `  WARNING: ${overflow}px wider than the ${width}px screen` : ""));
     }
     await page.close();
   }
+  // One image of every first screen side by side, to see whether two directions look alike.
+  const overview = await browser.newPage({ viewport: { width: files.length * 486 + 6, height: 306 } });
+  const images = files.map((file) => `<img src="${pathToFileURL(name(file, "desktop")).href}" width="480">`).join("");
+  writeFileSync(join(shots, "overview.html"), `<body style="margin:6px;display:flex;gap:6px;background:#18181b">${images}</body>`);
+  await overview.goto(pathToFileURL(join(shots, "overview.html")).href, { waitUntil: "load" });
+  await overview.screenshot({ path: join(shots, "overview.png") });
+  console.log(join(shots, "overview.png"));
   await browser.close();
 }

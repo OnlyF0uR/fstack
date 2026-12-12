@@ -25,17 +25,19 @@ Write the answers to `DESIGN.md`, so a later session can continue.
 Show five directions before any production code, because people recognize what they want faster than they can describe it.
 
 - **Derive each from the brief:** the brand's world, its audience, what it has to prove. Not from a stock list of layouts.
-- **Write the five down first,** a name and one sentence each. They must differ on at least three of: composition, typography, color use, shape, density, imagery, navigation.
+- **Write the five down first** in `DESIGN.md`, a name and one sentence each. They must differ on at least three of: composition, typography, color use, shape, density, imagery, navigation.
 - **Cover a range:** one safe for the category, one bold, one led by the main action. The other two are yours, so surprise.
 - **Hold what the user fixed** (a color, dark only, a reference) across all five, and vary the rest.
 - **Use the same real draft copy in all five,** so the user compares design and not wording. No lorem ipsum and no invented reviews or numbers: mark a missing fact as a placeholder.
-- **Each is one complete page** in `design/directions/` (`1-name.html`, and so on) that works at 390 px, with its name as the `<title>` and its idea as the meta description. Show the key page: the homepage, a store's home and product page, a panel's shell with a dashboard and a list.
+- **Each is a static mock of one complete page** in `design/directions/` (`1-name.html`, and so on) that works at 390 px, with its name as the `<title>` and its idea as the meta description. It shows layout, type, color and copy. Working forms and other states come in the build. Show the key page: the homepage, a store's home and product page, a panel's shell with a dashboard and a list.
 
-Build the viewer and screenshots with `node <skill-dir>/scripts/directions.mjs design/directions --shots`, where `<skill-dir>` is this skill's base directory. Look at the screenshots. If two directions look alike, push one further. Then show `design/directions/index.html`, give one line per direction and your recommendation, and ask which to build. The user may pick, mix, tweak or ask for five more.
+Run `node <skill-dir>/scripts/directions.mjs design/directions --shots`, where `<skill-dir>` is this skill's base directory. It writes the viewer (`index.html`) and screenshots of each direction at desktop and phone width, with `shots/overview.png` showing all five side by side. Look at them. If two directions look alike, push one further. If it can't take screenshots, say the directions weren't checked by eye.
+
+Then show `design/directions/index.html`, give one line per direction and your recommendation, and ask which to build. The user may pick, mix, tweak or ask for five more.
 
 ## 3. Reflexes
 
-A model reaches for these by habit, and they make every site look the same. None is banned. Use one only when a direction calls for it, and in at most one of the five:
+A model reaches for these by habit, and they make every site look the same. None is banned. Use one only when a direction calls for it, and each in at most one of the five:
 
 - content boxed in a centered column with empty bands on wide screens,
 - a hero with copy on the left and an image on the right, and rows that zig-zag down the page,
@@ -50,12 +52,12 @@ A model reaches for these by habit, and they make every site look the same. None
 - **Content is visible at first paint.** No preloader, scroll hijacking, autoplaying slider or popup on load.
 - **One system:** colors, type, spacing and radii come from tokens, and every component uses them.
 - **Readable and reachable:** WCAG 2.2 AA contrast, body text of at least 16 px, touch targets of at least 44 px, visible focus, reduced motion respected.
-- **Every state is designed:** hover, focus, empty, loading, error, success.
 
 ## 5. Build
 
 - **Stack:** an existing project keeps its stack. A new one uses the latest TanStack Start on Cloudflare Workers, with CSS Modules and one small global file of tokens. Scaffold from the current official docs, not from memory.
 - **Build the chosen direction faithfully.** Say what you had to change and why.
+- **Design every state:** hover, focus, empty, loading, error and success.
 - **Sites:** research the keywords for the niche and location before the sitemap. Server-render or prerender every indexed page, with metadata, structured data, a sitemap and robots. Each page has one primary action, visible on the first screen. A lead form asks one question at a time and only what the business needs to reply.
 - **Stores:** server-render the catalogue with product structured data. Show price, stock, delivery and returns before the cart. Use a hosted checkout and never handle card data. State the legal rules you assumed for the market.
 - **Panels:** not indexed. Check auth and permissions on the server for every request. Render the shell first and stream data behind skeletons that keep the layout. Keep filters, sorting and paging in the URL. Design for empty, a few and many rows.
