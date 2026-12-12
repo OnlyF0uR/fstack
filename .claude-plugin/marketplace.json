@@ -2,32 +2,35 @@
   "name": "fstack",
   "owner": { "name": "OnlyF0uR" },
   "metadata": {
-    "description": "fstack: a personal Claude Code working style with a reflect and correct loop"
+    "description": "fstack: a personal Claude Code working style and coding rules"
   },
   "plugins": [
     {
       "name": "fstack",
       "source": "./",
       "strict": false,
-      "description": "four-mode (how work gets done and proven), reflect (session lessons into skill edits) and correct (repeated mistakes into checks)",
+      "description": "four-mode (how work gets done and proven) and writing-code (what code should look like, in any language)",
       "author": { "name": "OnlyF0uR" },
       "repository": "https://github.com/OnlyF0uR/fstack",
-      "keywords": ["workflow", "verification", "reflect", "correct", "rust", "react"],
+      "keywords": ["workflow", "verification", "coding-standards", "post-quantum"],
       "skills": [
         "./skills/four-mode",
-        "./skills/reflect",
-        "./skills/correct"
+        "./skills/writing-code"
       ]
     },
     {
       "name": "fstack-extras",
       "source": "./",
       "strict": false,
-      "description": "Personal skills outside the core loop, such as council",
+      "description": "council (scored specialist review), cleanup (codebase sweep) and web-design (sites, stores and panels from five directions)",
       "author": { "name": "OnlyF0uR" },
       "repository": "https://github.com/OnlyF0uR/fstack",
-      "keywords": ["review", "council", "scoring"],
-      "skills": ["./skills/council"]
+      "keywords": ["review", "council", "cleanup", "refactoring", "web-design", "frontend"],
+      "skills": [
+        "./skills/council",
+        "./skills/cleanup",
+        "./skills/web-design"
+      ]
     }
   ]
 }

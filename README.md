@@ -1,55 +1,33 @@
 # fstack
 
-A personal Claude Code plugin for working fast without code review. It holds the working style and a loop that keeps improving it. The domain knowledge lives in other skill collections: [Atroxabot/skills](https://github.com/Atroxabot/skills) for Rust and writing, and [OnlyF0uR/ngd](https://github.com/OnlyF0uR/ngd) for websites, stores and panels.
-
-When changes go in quickly and nobody reviews them, two things keep the code healthy. The agent proves its own work before it says done, and a mistake made twice becomes a check so it can't happen a third time. fstack is built around those two.
+A personal Claude Code plugin marketplace for working fast without code review. Two ideas carry it: the agent proves its own work before it says done, and the code is written so the next reader needs nothing but the code.
 
 | Skill | Plugin | What it does |
 |-------|--------|--------------|
-| [four-mode](./skills/four-mode) | `fstack` | The working style. Acts without asking on reversible work, counts a change as done only with real check output in the reply, reproduces bugs and fixes them where they start, and proves the one fact a risky change is safe because of. Routes Rust to rust-dev and rust-gui, web builds to the ngd skills, and prose to humanizer. |
-| [reflect](./skills/reflect) | `fstack` | Reviews a session for lessons and edits the skill that owns each one: four-mode for working style, the Atroxabot or ngd skill for domain knowledge. Shows the edits for one approval, then commits them in each skill's source repository. |
-| [correct](./skills/correct) | `fstack` | Makes a mistake agents keep repeating in a project impossible to repeat, at the strongest level that works: the design, types, a clippy or ESLint check whose error names the fix, a test, a Claude Code hook, and a written rule only last. Proves each check fails on the real mistake. |
-| [council](./skills/council) | `fstack-extras` | Reviews an app, game, design or codebase with a council of specialist subagents picked from a roster, each scoring it on a 1–7 scale. Claude fixes what they find between rounds, fresh specialists score it again, and products you name are scored alongside. Starts whenever you ask for the council. |
+| [four-mode](./skills/four-mode) | `fstack` | How to work: critical judgment, check output before "done", bugs fixed where they start, risky changes proven safe, and when to use subagents. Starts when you ask for four-mode. |
+| [writing-code](./skills/writing-code) | `fstack` | How code should look, in any language: types first, the smallest change, few dependencies, post-quantum cryptography, handled errors, and tests a real bug would fail. Loads on its own when code is written. |
+| [council](./skills/council) | `fstack-extras` | Up to five specialist subagents score an app, game, design or codebase from 1 to 7, Claude fixes what they find, and the affected specialists score it again. Starts when you ask for the council. |
+| [cleanup](./skills/cleanup) | `fstack-extras` | Sweeps an existing codebase so the code explains itself: less code, fewer dependencies, comments and tests, at the same behavior and speed. |
+| [web-design](./skills/web-design) | `fstack-extras` | Designs and builds sites, stores and panels. Asks a short brief, shows five clearly different directions in one file, builds the one you pick and checks it with screenshots. |
 
-## How the three fit together
+## Use
 
-1. Start a session with `/fstack:four-mode`. Its instructions stay in the conversation from then on.
-2. When you correct the agent for the same thing twice, run `/fstack:correct`. The fix lands in the project as a check, so the next session can't repeat it.
-3. When a skill gave wrong or missing guidance, or a session took far longer than it should have, run `/fstack:reflect` at the end. The fix lands in the skill.
-
-All three run only when you type them (`disable-model-invocation: true`), so they never start on their own in the middle of other work. Unlike those three, council (in `fstack-extras`) starts whenever you ask for the council.
+Say "use four-mode" or type `/fstack:four-mode` at the start of a session. writing-code loads on its own. Ask for the council by name, ask for a site, store or panel to get web-design, and type `/fstack-extras:cleanup` to sweep a codebase.
 
 ## Install
 
 ```text
 /plugin marketplace add OnlyF0uR/fstack
 /plugin install fstack@fstack
+/plugin install fstack-extras@fstack
 ```
 
-The skills then appear as `/fstack:four-mode`, `/fstack:reflect` and `/fstack:correct`. The plugins have no `version`, so installs track the latest commit. Update with `claude plugin marketplace update fstack && claude plugin update fstack@fstack`, or turn on auto-update for the marketplace in `/plugin`.
-
-four-mode routes to skills from two other marketplaces. Install those too:
-
-```text
-/plugin marketplace add Atroxabot/skills
-/plugin install engineering-skills@atroxabot-skills
-/plugin install writing-skills@atroxabot-skills
-/plugin marketplace add OnlyF0uR/ngd
-/plugin install ngd@ngd
-```
-
-Personal skills outside the core loop, such as council, go in a second plugin, `fstack-extras`. Install it with `/plugin install fstack-extras@fstack`, or leave it off and keep just the core.
-
-To use one skill without the plugin, copy its folder into `~/.claude/skills/`. It's then `/four-mode` instead of `/fstack:four-mode`.
+`fstack-extras` is optional. The plugins have no `version`, so installs track the latest commit. Update with `claude plugin marketplace update fstack && claude plugin update fstack@fstack`. To use one skill alone, copy its folder into `~/.claude/skills/`.
 
 ## Maintaining
 
-- New skills: [CLAUDE.md](./CLAUDE.md#adding-a-skill) says where a skill goes and how to add it. The "New skills" table in four-mode decides whether it belongs in fstack at all.
-- `node scripts/check.mjs` checks every skill's frontmatter, size and links (every reference must be reachable from SKILL.md), that each skill is in exactly one plugin, and this table. CI runs it on every push, and the Stop hook in `.claude/settings.json` runs it before Claude finishes a turn in this repo.
-- `claude plugin validate .` checks the marketplace against Claude Code's own rules.
-- Some council specialists copy rules from ngd or the humanizer catalog, as [CLAUDE.md](./CLAUDE.md) explains. Each names its source file and commit.
-- reflect edits these skills too. Review what it changes in four-mode the way you'd review any rule that every session will follow.
+[CLAUDE.md](./CLAUDE.md) says how to add a skill and which rules the skills follow. `node scripts/check.mjs` and `claude plugin validate .` must pass before a commit. CI and the Stop hook run the first.
 
 ## Credits
 
-The ideas behind fstack come from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, especially its reflect and correct skills and its rule that a change is done only with evidence. The text here is written from scratch for Claude Code and for a workflow without review.
+The ideas behind fstack come from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, especially its rule that a change is done only with evidence. The text here is written from scratch for Claude Code and for a workflow without review.
