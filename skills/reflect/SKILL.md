@@ -45,14 +45,29 @@ Then drop:
 |---|---|
 | This project only | Not reflect. The project's CLAUDE.md, or the correct skill. |
 | How the user likes to work, in any project | OnlyF0uR/fstack: `skills/four-mode/SKILL.md` |
+| How code should be written, in any language | OnlyF0uR/fstack: `skills/writing-code/SKILL.md` |
 | Another fstack skill | OnlyF0uR/fstack: that skill's folder under `skills/` |
 | Rust in general | Atroxabot/skills: `skills/rust-dev/` or `skills/rust-gui/` |
 | Building sites, stores or panels | OnlyF0uR/ngd. Shared material lives in `shared/`, so edit it there and never in a skill's synced copy. Some council specialists in fstack copy from ngd. When an ngd file changes, update every specialist whose `Source:` line names it (`grep -rn "Source: OnlyF0uR/ngd" skills/council` in fstack) in the same session. |
 | Writing | Atroxabot/skills: `skills/humanizer/` and the format skills. The humanizer's catalog and scanner are the originals of copies in three other skills, and of the condensed list in any council specialist whose `Source:` line names it (`grep -rn "Source: Atroxabot/skills" skills/council` in fstack), so update all of them in the same session. |
 | A skill that should have triggered and didn't | That skill's `description` |
-| A workflow that keeps coming back and that no skill covers | A new skill, in the home that the New skills table in the four-mode skill gives it. This is rare: propose it, but don't write it in this pass. |
+| A workflow that keeps coming back and that no skill covers | A new skill, in the home that the table under "Where a new skill goes" gives it. This is rare: propose it, but don't write it in this pass. |
 
-Fix a skill at its source, not with an override in four-mode. "When ngd says X, do Y" leaves ngd wrong for every other session, and four-mode turns into a pile of patches that contradict the skills it routes to.
+Fix a skill at its source, not with an override in four-mode. "When ngd says X, do Y" leaves ngd wrong for every other session, and four-mode turns into a pile of patches that contradict those skills.
+
+### Where a new skill goes
+
+Put a skill where it loads when it's needed and nowhere else:
+
+| The skill is about | Where it goes |
+|---|---|
+| One project: its app, its data, its conventions | That project's `.claude/skills/<name>/`, committed with the code |
+| Rust, writing, or other knowledge the team shares | Atroxabot/skills, in the plugin that matches its theme |
+| Building websites, stores or panels | OnlyF0uR/ngd |
+| A personal tool or workflow used across projects | OnlyF0uR/fstack, in the `fstack-extras` plugin. The `fstack` plugin only takes what four-mode, writing-code, reflect and correct need. |
+| An experiment that may not last | `~/.claude/skills/<name>/` until it has been used a few times, then one of the rows above |
+
+The reason is where each one loads. A project skill loads only in its project and moves with the code. A shared collection helps everyone who installs it. fstack is installed everywhere the user works, so it only gets what they want everywhere. Each of those repositories has a CLAUDE.md with its own steps for adding a skill, so follow it.
 
 **Find the source checkout.** The installed copy under `~/.claude/plugins/` is a cache that the next update overwrites, so never edit it. Look for a local clone:
 
