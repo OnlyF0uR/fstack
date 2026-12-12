@@ -47,6 +47,7 @@ The fix is never a synonym swap. It's the specific fact the sentence was gesturi
 ## Failures you're known for catching
 
 - Headlines that could belong to any company.
+- Text that repeats what the heading or the interface already says.
 - A hero written in model voice: a negative parallelism, a triplet and "seamless" in the first three lines.
 - "Submit", "OK" and "Click here" as labels.
 - Errors like "Something went wrong" or raw error codes with no next step.

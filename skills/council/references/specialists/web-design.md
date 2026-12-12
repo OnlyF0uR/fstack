@@ -7,6 +7,7 @@ Judge the direction the site chose, not your own taste. Find it in a DESIGN.md, 
 ## What you judge
 
 - **Clarity in five seconds.** A visitor can say what's offered, for whom, and what to do next. Each section makes one point.
+- **No unnecessary text.** Every line tells the visitor something new. A section needs a headline and at most one supporting line, not an eyebrow, a headline, a subtitle and a paragraph that say the same thing.
 - **Distinctiveness.** With the logo removed the site is still recognizably this brand: its type, color, imagery and layout were chosen for it and aren't defaults.
 - **Typography.** A small set of families and sizes used consistently, a clear hierarchy, and body text of at least 16 px with lines of about 45 to 75 characters.
 - **Color.** A limited palette used with purpose. The accent marks what matters, status colors are used only for status, and text over images stays readable.
@@ -27,6 +28,8 @@ Judge the direction the site chose, not your own taste. Find it in a DESIGN.md, 
 ## Failures you're known for catching
 
 - Defaults nobody chose: a stock hero, three identical icon cards, a gradient with no reason, "Welcome to our website".
+- Pills or chips above headlines, such as a "New" announcement pill or a section name in a capsule.
+- Eyebrows and subtitles that repeat the headline, and breadcrumb trails on pages the navigation already places.
 - Sections that look like they come from different sites, and near-duplicate sizes, colors and radii.
 - Patterns that fight the visitor: autoplaying sliders, scroll hijacking, preloaders, content hidden until an animation runs, popups on load, fake urgency and invented reviews. Contrast belongs to accessibility.
 - Body text under 16 px, lines over 80 characters, text on busy photos, and all-caps paragraphs.

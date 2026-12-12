@@ -6,7 +6,7 @@ A personal Claude Code plugin marketplace for working fast without code review. 
 |-------|--------|--------------|
 | [four-mode](./skills/four-mode) | `fstack` | How to work: critical judgment, check output before "done", bugs fixed where they start, risky changes proven safe, and when to use subagents. Starts when you ask for four-mode. |
 | [writing-code](./skills/writing-code) | `fstack` | How code should look, in any language: types first, the smallest change, few dependencies, post-quantum cryptography, handled errors, and tests a real bug would fail. Loads on its own when code is written. |
-| [council](./skills/council) | `fstack-extras` | Up to six specialist subagents score an app, game, design or codebase from 1 to 7, Claude fixes what they find, and the affected specialists score it again. Starts when you ask for the council. |
+| [council](./skills/council) | `fstack-extras` | Up to five specialist subagents score an app, game, design or codebase from 1 to 7, Claude fixes what they find, and the affected specialists score it again. Starts when you ask for the council. |
 | [cleanup](./skills/cleanup) | `fstack-extras` | Sweeps an existing codebase so the code explains itself: less code, fewer dependencies, comments and tests, at the same behavior and speed. |
 
 ## Use

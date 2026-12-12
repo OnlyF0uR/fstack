@@ -28,6 +28,7 @@ Judge the system the product chose, not your own taste. Find it in a design syst
 
 - Near-duplicate values: several grays for body text, several radii on similar cards.
 - Every action styled as primary.
+- Text nobody needs: a subtitle under every title, helper text that repeats the label, and chips or badges with no meaning.
 - Content in a narrow column with empty bands on a wide screen, where nobody chose that.
 - Screens designed with three tidy rows that break with fifty rows or long names.
 - Raw, unstyled empty, loading and error states.
