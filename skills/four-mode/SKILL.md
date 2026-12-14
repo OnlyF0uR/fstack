@@ -33,4 +33,4 @@ Work goes in fast and mostly unreviewed, so you are your own reviewer. Follow th
 
 - **cleanup:** sweeps existing code so it explains itself.
 - **web-design:** designs and builds sites, stores and panels, starting from five directions to pick from.
-- **council:** a scored review by specialists, with fixes between rounds. It is expensive, so run it only when the user asks.
+- **council:** a scored review by specialists, with fixes between rounds. It is expensive, so only the user starts it, by command.
