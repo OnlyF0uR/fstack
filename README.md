@@ -6,13 +6,15 @@ A personal Claude Code plugin marketplace for working fast without code review. 
 |-------|--------|--------------|
 | [four-mode](./skills/four-mode) | `fstack` | How to work: critical judgment, check output before "done", bugs fixed where they start, risky changes proven safe, and when to use subagents. Starts when you ask for four-mode. |
 | [writing-code](./skills/writing-code) | `fstack` | How code should look, in any language: types first, the smallest change, few dependencies, post-quantum cryptography, handled errors, and tests a real bug would fail. Loads on its own when code is written. |
-| [council](./skills/council) | `fstack-extras` | Up to five specialist subagents score an app, game, design or codebase from 1 to 7, Claude fixes what they find, and the affected specialists score it again. Starts when you ask for the council. |
+| [council](./skills/council) | `fstack-extras` | Up to five specialist subagents score an app, game, design or codebase from 1 to 7, Claude fixes what they find, and the affected specialists score it again. Starts when you type its command. |
 | [cleanup](./skills/cleanup) | `fstack-extras` | Sweeps an existing codebase so the code explains itself: less code, fewer dependencies, comments and tests, at the same behavior and speed. |
 | [web-design](./skills/web-design) | `fstack-extras` | Designs and builds sites, stores and panels. Asks a short brief, shows five clearly different directions in one file, builds the one you pick and checks it with screenshots. |
+| [sharpen](./skills/sharpen) | `fstack-extras` | Rewrites a rough prompt into the one an expert in that field would have written, with where to start, which methods to use and what proves the result. Returns the prompt without doing the task. |
+| [reframe](./skills/reframe) | `fstack-extras` | Teaches the expert words for what you are building: the terms that change what gets built, each with a checked source, what other fields solved it, what you left out, and your description restated in those terms. |
 
 ## Use
 
-Say "use four-mode" or type `/fstack:four-mode` at the start of a session. writing-code loads on its own. Ask for the council by name, ask for a site, store or panel to get web-design, and type `/fstack-extras:cleanup` to sweep a codebase.
+Say "use four-mode" or type `/fstack:four-mode` at the start of a session. writing-code loads on its own. Ask for a site, store or panel to get web-design. Type `/fstack-extras:council` for a scored review and `/fstack-extras:cleanup` to sweep a codebase. Before a large or vague task, type `/fstack-extras:sharpen` and your prompt to get a deeper one back, or `/fstack-extras:reframe` and a description to learn what the field calls it.
 
 ## Install
 

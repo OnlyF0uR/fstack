@@ -1,6 +1,7 @@
 ---
 name: council
-description: Runs a review council of specialist subagents over an app, game, design or codebase. Picks up to five roster specialists that apply, such as web design, game feel, humanoid animation, rendering, accessibility or Rust. Each scores the target on a 1–7 scale, Claude fixes what they found, and fresh specialists score it again. Products the user names are scored alongside. Use when the user asks for the council, such as "use the council", "ask the council", "council review" or "add these to the council table". Not for a council that is the subject of the user's own project, such as a city council site.
+description: Runs a review council of specialist subagents over an app, game, design or codebase. Picks up to five roster specialists that apply, such as web design, game feel, humanoid animation, rendering, accessibility or Rust. Each scores the target on a 1–7 scale, Claude fixes what they found, and fresh specialists score it again. Products the user names are scored alongside. Use for /council, with the target and any products to compare.
+disable-model-invocation: true
 ---
 
 # Council

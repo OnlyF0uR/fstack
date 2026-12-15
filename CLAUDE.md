@@ -1,6 +1,6 @@
 # fstack: working in this repo
 
-fstack is a Claude Code plugin marketplace for one person's way of working. The `fstack` plugin holds four-mode (how to work) and writing-code (what code should look like, in any language). The `fstack-extras` plugin holds council, cleanup and web-design. A skill never copies rules from another skill, because a copy drifts from its original.
+fstack is a Claude Code plugin marketplace for one person's way of working. The `fstack` plugin holds four-mode (how to work) and writing-code (what code should look like, in any language). The `fstack-extras` plugin holds council, cleanup, web-design, sharpen and reframe. A skill never copies rules from another skill, because a copy drifts from its original.
 
 ## Layout
 
