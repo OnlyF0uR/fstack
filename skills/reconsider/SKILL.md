@@ -18,8 +18,8 @@ Better results from an existing feature are the point, so they aren't a break. A
 
 ## Find
 
-1. **Read all of it and run it** before judging any of it. The weakest choices are often in how the parts fit, which no single file shows.
-2. **Design it fresh.** From what each main part has to do, write down how you would build it today. Starting from the existing design and asking what to improve only finds polish.
+1. **Run it and read it** before judging any of it. The weakest choices are often in how the parts fit, which no single file shows. When it's too big to read whole, map the parts and how they connect, then take one part at a time through the steps below, starting with the one that holds the others back. Finish a part before the next, so stopping early still leaves a better project.
+2. **Sketch it fresh,** as a comparison and not a rebuild. From what each main part has to do, note how you would build it today. Starting from the existing design and asking what to improve only finds polish.
 3. **Where the two differ, find out why** in the history, docs and comments. A real constraint keeps the old choice. Test a recorded limit such as "not possible" or "too slow" again, because it may have been the author's limit and not the problem's. If it was, correct the note.
 4. **Trace workarounds to their cause.** Several near each other usually come from one wrong decision. Replace that decision and they disappear.
 5. **Rank** by how much better the project gets, against the risk. A few deep changes beat many small ones. Post the ranked list with the choices you keep, then start without waiting.
@@ -33,4 +33,4 @@ Better results from an existing feature are the point, so they aren't a break. A
 
 ## Report
 
-For each change: the old choice, the new one and the before and after. Then what you kept and why, and the proposals that need the user's decision.
+For each change: the old choice, the new one and the before and after. Then what you kept and why, the parts you didn't get to, and the proposals that need the user's decision.
