@@ -22,13 +22,14 @@
       "name": "fstack-extras",
       "source": "./",
       "strict": false,
-      "description": "council (scored specialist review), cleanup (codebase sweep), web-design (sites, stores and panels from five directions), sharpen (a rough prompt rewritten as an expert would ask it) and reframe (the expert words for what you are building)",
+      "description": "council (scored specialist review), cleanup (codebase sweep), reconsider (an older project's design choices improved by a newer model), web-design (sites, stores and panels from five directions), sharpen (a rough prompt rewritten as an expert would ask it) and reframe (the expert words for what you are building)",
       "author": { "name": "OnlyF0uR" },
       "repository": "https://github.com/OnlyF0uR/fstack",
       "keywords": ["review", "council", "cleanup", "refactoring", "web-design", "frontend", "prompting"],
       "skills": [
         "./skills/council",
         "./skills/cleanup",
+        "./skills/reconsider",
         "./skills/web-design",
         "./skills/sharpen",
         "./skills/reframe"
